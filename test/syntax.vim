@@ -81,6 +81,11 @@ call s:assert_group('fn \zsprivate(', 'hewFuncCall')
 call s:assert_group('private\.\zsprivate', '')
 call s:assert_group('marker = "\zsprivate internal_value:', 'hewString')
 call s:assert_group('// \zsprivate internal_value:', 'hewLineComment')
+call s:assert_group('fn wrapped(\zsfrom', '')
+call s:assert_group('a \zs&+ from', 'hewOperator')
+call s:assert_group('total \zs&\* 2', 'hewOperator')
+call s:assert_group('2 \zs&- 1', 'hewOperator')
+call s:assert_group('^\zsawait_restart', 'hewRetired')
 
 if len(v:errors)
   for error in v:errors

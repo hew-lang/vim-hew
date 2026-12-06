@@ -35,17 +35,19 @@ syn match   hewNumber  "\<[0-9][0-9_]*\>"
 syn region  hewAttribute start="#\[" end="\]" contains=hewString
 
 " ---- Keywords ----
-" @sync:control_flow
-syn keyword hewControl  if else match loop while break continue return in
-syn keyword hewControl  yield defer select race after from await scope
+" @sync:control_flow !for
+syn keyword hewControl  if else match loop while break continue return scope
+syn keyword hewControl  await in select race after yield defer
+
+" `for await` is a retired form, so `for` is a keyword only when no `await` follows.
 syn match   hewControl    "\<for\>\%(\s\+await\>\)\@!"
 
 " @sync:declarations
-syn keyword hewDecl     let var const mut fn macro gen pub import package
-syn keyword hewDecl     extern where type indirect enum trait impl as
+syn keyword hewDecl     let var const fn macro import pub package indirect
+syn keyword hewDecl     enum trait impl type reserved extern gen where as mut
 
 " @sync:actors
-syn keyword hewActor    actor spawn receive init fork move
+syn keyword hewActor    actor fork spawn receive init move
 
 " `clone <operand>` — the eager copy-on-write cost operation. A contextual
 " prefix operator, matched only in prefix position: not preceded by `.` and
@@ -58,7 +60,7 @@ syn match   hewCloneOp     /\%(\.\)\@<!\<clone\>\ze\s\+[A-Za-z0-9_"'[{]/
 syn keyword hewSupervisor  supervisor child restart strategy
 
 " @sync:wire
-syn keyword hewWire     reserved optional deprecated
+syn keyword hewWire     optional deprecated repeated
 
 " @sync:machine
 syn keyword hewMachine  machine state event on when entry exit
@@ -68,32 +70,34 @@ syn keyword hewOther    dyn unsafe is
 
 " @sync:logical
 syn keyword hewBool     true false
-syn keyword hewNone        None
+
+" @sync:none
+syn keyword hewNone     None
+
 syn keyword hewSelf        self
 syn keyword hewSelfType    Self
 
 " @sync:supervisor_config
 syn keyword hewStrategy  permanent transient temporary one_for_one one_for_all
 syn keyword hewStrategy  rest_for_one simple_one_for_one
-syn keyword hewStrategy  block coalesce drop_new drop_old fail fallback
+syn keyword hewStrategy  block drop_new drop_old fail
 
 " @sync:types
 syn keyword hewType     i8 i16 i32 i64 u8 u16 u32 u64 isize usize f32 f64
 syn keyword hewType     bool char string bytes duration instant timestamp
-syn keyword hewType     HashMap HashSet Vec Option Result Ok Err Some Box Arc
-syn keyword hewType     Rc Weak
-syn keyword hewType     Stream Sink Task Scope Generator Range
-syn keyword hewType     Send Frozen Copy Drop Clone Eq Ord Hash Display Debug
-syn keyword hewType     Default Iterator AsyncIterator IntoIterator Into From
-syn keyword hewType     Try Allocator
+syn keyword hewType     HashMap HashSet Vec Option Result Some Ok Err Rc Weak
+syn keyword hewType     Range
+syn keyword hewType     Stream Sink Task Generator
+syn keyword hewType     Send Sync Frozen Copy Clone Eq PartialOrd Ord Num Hash
+syn keyword hewType     Display Debug Drop Decode Encode Serializable Resource
+
 syn match   hewType        "\<[A-Z][a-zA-Z0-9_]*\>"
 
 " @sync:contextual
-syn keyword hewContextual  always backoff clone completion default emit emits
-syn keyword hewContextual  error events export fails final handle history
-syn keyword hewContextual  initial intensity json linear mailbox opaque
-syn keyword hewContextual  overflow parallel pool reenter region repeated
-syn keyword hewContextual  resource stop suspends wire wired_to within yaml
+syn keyword hewContextual  always backoff clone coalesce completion default
+syn keyword hewContextual  emit emits error events fails fallback final handle
+syn keyword hewContextual  history initial intensity mailbox overflow parallel
+syn keyword hewContextual  pool reenter region stop suspends wired_to within
 
 " ---- Functions ----
 syn match   hewFuncDef     "\<fn\s\+\zs[a-zA-Z_][a-zA-Z0-9_]*"
@@ -133,7 +137,9 @@ syn match   hewRetired     "\<brutal_kill\>"
 
 " Callable qualifiers and capture prefixes are contextual, not reserved names.
 syn region  hewCallableCapabilities matchgroup=hewDecl start=/\%(\<fn\s*\)\@<=\[/ end=/\]/ contains=hewCallableCapability
-syn keyword hewCallableCapability var once clone suspends contained
+" @sync:callable_qualifiers
+syn keyword hewCallableCapability  var clone once suspends contained
+
 syn match   hewCapture     /\<capture\>\ze\s*(\s*var\>/
 
 " ---- Labels ----

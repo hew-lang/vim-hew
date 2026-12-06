@@ -111,3 +111,8 @@ fn private(private: ModuleSlot) -> i64 {
     // private internal_value: i64;
     private.private
 }
+
+fn wrapped(from: i64, a: i64) -> i64 {
+    let total = a &+ from;
+    total &* 2 &- 1
+}
