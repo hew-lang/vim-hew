@@ -44,7 +44,7 @@ syn match   hewControl    "\<for\>\%(\s\+await\>\)\@!"
 
 " @sync:declarations
 syn keyword hewDecl     let var const fn macro import pub package indirect
-syn keyword hewDecl     enum trait impl type reserved extern gen where as mut
+syn keyword hewDecl     enum trait impl type extern gen where as mut
 
 " @sync:actors
 syn keyword hewActor    actor fork spawn receive init move
@@ -60,7 +60,7 @@ syn match   hewCloneOp     /\%(\.\)\@<!\<clone\>\ze\s\+[A-Za-z0-9_"'[{]/
 syn keyword hewSupervisor  supervisor child restart strategy
 
 " @sync:wire
-syn keyword hewWire     optional deprecated repeated
+syn keyword hewWire     reserved optional deprecated repeated
 
 " @sync:machine
 syn keyword hewMachine  machine state event on when entry exit
