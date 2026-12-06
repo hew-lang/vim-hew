@@ -116,3 +116,8 @@ fn wrapped(from: i64, a: i64) -> i64 {
     let total = a &+ from;
     total &* 2 &- 1
 }
+
+fn paced(next: Option<Reading>) -> duration {
+    let reading = next?.value;
+    0.25s
+}

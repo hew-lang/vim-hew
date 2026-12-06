@@ -28,8 +28,15 @@ syn match   hewNumber  "\<0[xX][0-9a-fA-F][0-9a-fA-F_]*\>"
 syn match   hewNumber  "\<0[bB][01][01_]*\>"
 syn match   hewNumber  "\<0[oO][0-7][0-7_]*\>"
 syn match   hewNumber  "\<[0-9][0-9_]*\.[0-9][0-9_]*\([eE][+-]\?[0-9][0-9_]*\)\?\>"
-syn match   hewNumber  "\<[0-9][0-9_]*\(ns\|us\|ms\|s\|m\|h\)\>"
 syn match   hewNumber  "\<[0-9][0-9_]*\>"
+" @sync:duration_suffixes
+syn match   hewNumber      "\<[0-9][0-9_]*\%(\.[0-9][0-9_]*\)\?\%(ms\|ns\|us\|h\|m\|s\)\>"
+
+" ---- Operators ----
+" Defined before the structural rules below, which win where a spelling
+" starts one of them (`#[`, `::`, `.Variant`, `@1`).
+" @sync:operators
+syn match   hewOperator    "\.\.=\|<<=\|>>=\|-=\|->\|::\|!=\|??\|?\.\|\.\.\|\*=\|/=\|&-\|&\*\|&&\|&+\|&=\|#\[\|%=\|\^=\|+=\|<<\|<=\|==\|=>\|>=\|>>\||=\|||\|-\|!\|?\|\.\|@\|\*\|/\%(/\|\*\)\@!\|&\|%\|\^\|+\|<\|=\|>\||\|\~\|\$"
 
 " ---- Attributes ----
 syn region  hewAttribute start="#\[" end="\]" contains=hewString
@@ -94,17 +101,13 @@ syn keyword hewType     Display Debug Drop Decode Encode Serializable Resource
 syn match   hewType        "\<[A-Z][a-zA-Z0-9_]*\>"
 
 " @sync:contextual
-syn keyword hewContextual  always backoff clone coalesce completion default
-syn keyword hewContextual  emit emits error events fails fallback final handle
-syn keyword hewContextual  history initial intensity mailbox overflow parallel
-syn keyword hewContextual  pool reenter region stop suspends wired_to within
+syn keyword hewContextual  always backoff clone coalesce completion emit emits
+syn keyword hewContextual  fails fallback intensity mailbox overflow parallel
+syn keyword hewContextual  reenter suspends wired_to within
 
 " ---- Functions ----
 syn match   hewFuncDef     "\<fn\s\+\zs[a-zA-Z_][a-zA-Z0-9_]*"
 syn match   hewFuncCall    "\<[a-zA-Z_][a-zA-Z0-9_]*\ze\s*("
-
-" ---- Operators ----
-syn match   hewOperator    "??\|\.\.=\|<<=\|>>=\|->\|=>\|\.\.\|==\|!=\|<=\|>=\|&&\|||\|<<\|>>\|+=\|-=\|\*=\|/=\|%=\|&=\||=\|\^=\|&+\|&-\|&\*\|<\|>\|!\|&\||\|\^\|\~\|=\|+\|-\|\*\|/\%([/*]\)\@!\|%\|?\|@\|\."
 
 " Retired forms are errors: the compiler reports E_PATH_LEGACY_SEPARATOR for
 " `::` paths and E_LEGACY_TURBOFISH for `::<...>` scopes. Imports use `.{ }`.
