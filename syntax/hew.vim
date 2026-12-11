@@ -55,6 +55,7 @@ syn keyword hewDecl     enum trait impl type extern gen where as mut
 
 " @sync:actors
 syn keyword hewActor    actor fork spawn receive init move
+syn match   hewActor    "\<interface\>\ze\s\+[A-Z]"
 
 " `clone <operand>` — the eager copy-on-write cost operation. A contextual
 " prefix operator, matched only in prefix position: not preceded by `.` and

@@ -18,6 +18,8 @@ function! s:assert_group(pattern, expected) abort
   call assert_equal(a:expected, actual, a:pattern)
 endfunction
 
+call s:assert_group('pub \zsinterface', 'hewActor')
+call s:assert_group('identity(\zsinterface', '')
 call s:assert_group('12 \zs/', 'hewOperator')
 call s:assert_group('/\* \zstimestamp', 'hewBlockComment')
 call s:assert_group('observed_at: \zstimestamp', 'hewType')

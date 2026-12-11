@@ -121,3 +121,11 @@ fn paced(next: Option<Reading>) -> duration {
     let reading = next?.value;
     0.25s
 }
+
+pub interface Reader {
+    receive fn get(key: string) -> string;
+}
+
+fn identity(interface: i64) -> i64 {
+    interface
+}
