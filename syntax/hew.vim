@@ -9,7 +9,8 @@ endif
 " ---- Comments ----
 syn keyword hewTodo TODO FIXME XXX NOTE HACK contained
 syn match   hewLineComment   "//.*$"  contains=hewTodo
-syn match   hewDocComment    "///.*$" contains=hewTodo
+syn match   hewDocComment    "//!.*$" contains=hewTodo
+syn match   hewDocComment    "///\(/\)\@!.*$" contains=hewTodo
 syn region  hewBlockComment  start="/\*" end="\*/" contains=hewBlockComment,hewTodo
 
 " ---- Strings ----
