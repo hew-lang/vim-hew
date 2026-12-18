@@ -1,7 +1,10 @@
+//! Inner doc comment for the fixture.
 // Syntax smoke-test fixture for the current import, path, and variant surface.
 // This fixture is only used by test/syntax.vim.
 //// banner rule
+///// five-slash rule
 /// Documents the import.
+///! Outer doc comment starting with bang.
 
 import collections.{HashMap, HashSet}
 
