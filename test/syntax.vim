@@ -98,6 +98,10 @@ call s:assert_group('next\zs?\.value', 'hewOperator')
 call s:assert_group('initial: \zs100ms', 'hewNumber')
 call s:assert_group('^    0\.25\zss', 'hewNumber')
 
+call s:assert_group('^    \zswith (TENANT', 'hewControl')
+call s:assert_group('fn\[\zsnowait', 'hewCallableCapability')
+call s:assert_group('nowait, \zssend\]', 'hewCallableCapability')
+
 if len(v:errors)
   for error in v:errors
     echomsg error

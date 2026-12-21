@@ -44,8 +44,8 @@ syn region  hewAttribute start="#\[" end="\]" contains=hewString
 
 " ---- Keywords ----
 " @sync:control_flow !for
-syn keyword hewControl  if else match loop while break continue return scope
-syn keyword hewControl  await in select race after yield defer
+syn keyword hewControl  if else match loop while break continue return with
+syn keyword hewControl  scope await in select after yield defer
 
 " `for await` is a retired form, so `for` is a keyword only when no `await` follows.
 syn match   hewControl    "\<for\>\%(\s\+await\>\)\@!"
@@ -76,7 +76,7 @@ syn keyword hewWire     reserved optional deprecated repeated
 syn keyword hewMachine  machine state event on when entry exit
 
 " @sync:other
-syn keyword hewOther    dyn unsafe is
+syn keyword hewOther    simple_one_for_one dyn unsafe race is
 
 " @sync:logical
 syn keyword hewBool     true false
@@ -89,7 +89,7 @@ syn keyword hewSelfType    Self
 
 " @sync:supervisor_config
 syn keyword hewStrategy  permanent transient temporary one_for_one one_for_all
-syn keyword hewStrategy  rest_for_one simple_one_for_one
+syn keyword hewStrategy  rest_for_one
 syn keyword hewStrategy  block drop_new drop_old fail
 
 " @sync:types
@@ -98,15 +98,15 @@ syn keyword hewType     bool char string bytes duration instant timestamp
 syn keyword hewType     HashMap HashSet Vec Option Result Some Ok Err Rc Weak
 syn keyword hewType     Range
 syn keyword hewType     Stream Sink Task Generator
-syn keyword hewType     Send Sync Frozen Copy Clone Eq PartialOrd Ord Num Hash
+syn keyword hewType     Send Sync Copy Clone Eq PartialOrd Ord Num Hash
 syn keyword hewType     Display Debug Drop Decode Encode Serializable Resource
 
 syn match   hewType        "\<[A-Z][a-zA-Z0-9_]*\>"
 
 " @sync:contextual
 syn keyword hewContextual  always backoff clone coalesce completion emit emits
-syn keyword hewContextual  fails fallback intensity mailbox overflow parallel
-syn keyword hewContextual  reenter suspends wired_to within
+syn keyword hewContextual  fails fallback intensity mailbox nowait overflow
+syn keyword hewContextual  parallel reenter send suspends wired_to within
 
 " ---- Functions ----
 syn match   hewFuncDef     "\<fn\s\+\zs[a-zA-Z_][a-zA-Z0-9_]*"
@@ -144,7 +144,8 @@ syn match   hewRetired     "\<brutal_kill\>"
 " Callable qualifiers and capture prefixes are contextual, not reserved names.
 syn region  hewCallableCapabilities matchgroup=hewDecl start=/\%(\<fn\s*\)\@<=\[/ end=/\]/ contains=hewCallableCapability
 " @sync:callable_qualifiers
-syn keyword hewCallableCapability  var clone once suspends contained
+syn keyword hewCallableCapability  var clone nowait once send suspends
+syn keyword hewCallableCapability  contained
 
 syn match   hewCapture     /\<capture\>\ze\s*(\s*var\>/
 

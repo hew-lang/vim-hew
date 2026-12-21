@@ -134,3 +134,11 @@ pub interface Reader {
 fn identity(interface: i64) -> i64 {
     interface
 }
+
+fn scoped_call(worker: Worker) {
+    with (TENANT: 42) {
+        worker.ping();
+    }
+}
+
+let admit: fn[nowait, send](PeerInfo) -> bool;
