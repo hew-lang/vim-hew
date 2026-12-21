@@ -76,7 +76,10 @@ syn keyword hewWire     reserved optional deprecated repeated
 syn keyword hewMachine  machine state event on when entry exit
 
 " @sync:other
-syn keyword hewOther    simple_one_for_one dyn unsafe race is
+syn keyword hewOther    dyn unsafe is
+
+" @sync:retired
+syn keyword hewRetired  simple_one_for_one race
 
 " @sync:logical
 syn keyword hewBool     true false

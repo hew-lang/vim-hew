@@ -142,3 +142,8 @@ fn scoped_call(worker: Worker) {
 }
 
 let admit: fn[nowait, send](PeerInfo) -> bool;
+
+fn retired_words() {
+    race { }
+    let chosen = simple_one_for_one;
+}

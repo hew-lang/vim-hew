@@ -101,6 +101,9 @@ call s:assert_group('^    0\.25\zss', 'hewNumber')
 call s:assert_group('^    \zswith (TENANT', 'hewControl')
 call s:assert_group('fn\[\zsnowait', 'hewCallableCapability')
 call s:assert_group('nowait, \zssend\]', 'hewCallableCapability')
+call s:assert_group('^    \zsrace {', 'hewRetired')
+call s:assert_group('= \zssimple_one_for_one', 'hewRetired')
+call s:assert_group('^    let \zschosen', '')
 
 if len(v:errors)
   for error in v:errors
