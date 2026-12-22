@@ -108,8 +108,8 @@ syn match   hewType        "\<[A-Z][a-zA-Z0-9_]*\>"
 
 " @sync:contextual
 syn keyword hewContextual  always backoff clone coalesce completion emit emits
-syn keyword hewContextual  fails fallback intensity mailbox nowait overflow
-syn keyword hewContextual  parallel reenter send suspends wired_to within
+syn keyword hewContextual  fails fallback intensity mailbox overflow parallel
+syn keyword hewContextual  reenter suspends wired_to within
 
 " ---- Functions ----
 syn match   hewFuncDef     "\<fn\s\+\zs[a-zA-Z_][a-zA-Z0-9_]*"
