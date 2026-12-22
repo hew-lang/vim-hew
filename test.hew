@@ -142,6 +142,10 @@ fn scoped_call(worker: Worker) {
 }
 
 let admit: fn[nowait, send](PeerInfo) -> bool;
+let send = 1;
+let nowait = 2;
+let once = 3;
+let contained = 4;
 
 fn retired_words() {
     race { }
