@@ -147,8 +147,8 @@ syn match   hewRetired     "\<brutal_kill\>"
 " Callable qualifiers and capture prefixes are contextual, not reserved names.
 syn region  hewCallableCapabilities matchgroup=hewDecl start=/\%(\<fn\s*\)\@<=\[/ end=/\]/ contains=hewCallableCapability
 " @sync:callable_qualifiers
-syn keyword hewCallableCapability  var clone nowait once send suspends
-syn keyword hewCallableCapability  contained
+syn keyword hewCallableCapability  var clone nowait once send contained
+syn keyword hewCallableCapability  suspends contained
 
 syn match   hewCapture     /\<capture\>\ze\s*(\s*var\>/
 
