@@ -2,8 +2,9 @@
 
 Vim/Neovim syntax highlighting and editor support for the [Hew](https://hew.sh) programming language.
 
-The compiler and formatter come with [Hew](https://hew.sh); this plugin
-highlights and indents, and does not replace compiler diagnostics.
+It highlights and indents Hew files, sets up `:make`, and tells Neovim how to
+start Hew's language server. The compiler, formatter and language server come
+with [Hew](https://hew.sh); the `hew` command must be on the editor's `PATH`.
 
 ## Installation
 
@@ -31,10 +32,10 @@ Copy the contents to your Vim runtime directory:
 
 ```sh
 # Vim
-mkdir -p ~/.vim && cp -r syntax ftdetect ftplugin indent ~/.vim/
+mkdir -p ~/.vim && cp -r syntax ftdetect ftplugin indent compiler ~/.vim/
 
 # Neovim
-mkdir -p ~/.config/nvim && cp -r syntax ftdetect ftplugin indent ~/.config/nvim/
+mkdir -p ~/.config/nvim && cp -r syntax ftdetect ftplugin indent compiler lsp ~/.config/nvim/
 ```
 
 ## Features
@@ -43,6 +44,69 @@ mkdir -p ~/.config/nvim && cp -r syntax ftdetect ftplugin indent ~/.config/nvim/
 - Filetype detection for `.hew` files
 - Comment formatting (`//`, `/* */`)
 - Indentation support (cindent-based)
+- Errors in the quickfix list with `:make`
+- Language server set-up for Neovim 0.11 and later
+
+## Language server
+
+`hew lsp` gives errors as you type, completion, hover, go to definition,
+references, rename and code actions.
+
+In Neovim 0.11 or later, add this line to `init.lua`:
+
+```lua
+vim.lsp.enable('hew')
+```
+
+Neovim then starts the server for each Hew file and colours names by what they
+mean. `:checkhealth vim.lsp` shows whether it is running. To pass options, such
+as a package search directory, change the command first:
+
+```lua
+vim.lsp.config('hew', { cmd = { 'hew', 'lsp', '--pkg-path', 'vendor' } })
+```
+
+To complete as you type and format on save:
+
+```lua
+vim.api.nvim_create_autocmd('LspAttach', {
+  callback = function(args)
+    local client = assert(vim.lsp.get_client_by_id(args.data.client_id))
+    if client.name ~= 'hew' then
+      return
+    end
+    vim.lsp.completion.enable(true, client.id, args.buf, { autotrigger = true })
+    vim.api.nvim_create_autocmd('BufWritePre', {
+      buffer = args.buf,
+      callback = function()
+        vim.lsp.buf.format({ bufnr = args.buf, id = client.id })
+      end,
+    })
+  end,
+})
+```
+
+Vim has no language client of its own. With
+[vim-lsp](https://github.com/prabirshrestha/vim-lsp), register the server in
+your `vimrc`:
+
+```vim
+autocmd User lsp_setup call lsp#register_server({
+      \ 'name': 'hew',
+      \ 'cmd': {server_info -> ['hew', 'lsp']},
+      \ 'allowlist': ['hew'],
+      \ })
+```
+
+## Checking with :make
+
+```vim
+:compiler hew
+:make
+```
+
+`:make` checks the current file and puts its errors in the quickfix list, where
+`:cnext` steps through them.
 
 ## Formatting
 
@@ -77,17 +141,19 @@ endfunction
 autocmd BufWritePre *.hew call HewFormat()
 ```
 
-`hew` must be on the editor's PATH. Formatting is separate from language-server
-features; this plugin supplies syntax highlighting, filetype detection and
-indentation, and does not start an LSP client.
+With the language server running in Neovim, the recipe above for formatting on
+save replaces this one.
 
-## Syntax verification
+## Tests
 
-Run the syntax smoke test with Vim:
+The syntax and `:make` tests need Vim. The other two also need a Hew compiler,
+and the last one needs Neovim:
 
 ```sh
 vim -Nu NONE -i NONE -n -es -S test/syntax.vim
+vim -Nu NONE -i NONE -n -es -S test/compiler.vim
 HEW_COMPILER=/path/to/hew python3 test/formatting.py
+HEW_COMPILER=/path/to/hew nvim --headless -u NONE -l test/language-server.lua
 ```
 
 The fixture covers dotted paths, `.{ }` imports, and contextual `.Variant`

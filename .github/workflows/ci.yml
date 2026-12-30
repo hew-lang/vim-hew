@@ -1,0 +1,19 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  vim:
+    name: Vim tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y vim
+      - run: vim -Nu NONE -i NONE -n -es -S test/syntax.vim
+      - run: vim -Nu NONE -i NONE -n -es -S test/compiler.vim
